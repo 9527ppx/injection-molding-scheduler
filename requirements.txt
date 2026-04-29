@@ -1,0 +1,13 @@
+# 注塑排产助手 - Python 依赖
+# 安装：
+#   pip install -r requirements.txt
+# 国内推荐用阿里源（清华源对部分包返回 403）：
+#   pip install -r requirements.txt --index-url https://mirrors.aliyun.com/pypi/simple/
+
+# 核心依赖（直接 import）
+pandas==3.0.2
+numpy==2.4.4
+openpyxl==3.1.5
+plotly==6.7.0
+streamlit==1.56.0
+ortools==9.15.6755
