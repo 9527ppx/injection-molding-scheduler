@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 算法产物（让用户自己跑）
+output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Streamlit
+.streamlit/secrets.toml
+
+# 临时文件
+*.log
+*.tmp
