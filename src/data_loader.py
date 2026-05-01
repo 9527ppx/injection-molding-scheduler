@@ -196,22 +196,28 @@ def _generate_machines() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def generate_sample_data(output_dir: str | os.PathLike, seed: int = 42) -> dict:
-    """生成示例订单 / 机台 / 换模矩阵三份 Excel
+def build_sample_data(seed: int = 42) -> dict:
+    """生成示例三张表（不落盘）。交期始终按"今天"为基准计算，演示数据不会过期。
     返回：{"orders": df, "machines": df, "changeover": df}
     """
+    return {
+        "orders": _generate_orders(seed),
+        "machines": _generate_machines(),
+        "changeover": _generate_changeover_matrix(seed),
+    }
+
+
+def generate_sample_data(output_dir: str | os.PathLike, seed: int = 42) -> dict:
+    """生成示例三张表并落盘到 output_dir。"""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    orders = _generate_orders(seed)
-    machines = _generate_machines()
-    changeover = _generate_changeover_matrix(seed)
+    data = build_sample_data(seed)
+    data["orders"].to_excel(out / "sample_orders.xlsx", index=False)
+    data["machines"].to_excel(out / "sample_machines.xlsx", index=False)
+    data["changeover"].to_excel(out / "sample_changeover.xlsx")
 
-    orders.to_excel(out / "sample_orders.xlsx", index=False)
-    machines.to_excel(out / "sample_machines.xlsx", index=False)
-    changeover.to_excel(out / "sample_changeover.xlsx")
-
-    return {"orders": orders, "machines": machines, "changeover": changeover}
+    return data
 
 
 if __name__ == "__main__":

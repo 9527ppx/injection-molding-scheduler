@@ -22,6 +22,7 @@ from src.bottleneck import (
     tonnage_tier_summary,
 )
 from src.data_loader import (
+    build_sample_data,
     load_changeover,
     load_machines,
     load_orders,
@@ -60,10 +61,11 @@ ss.setdefault("compare_signature", None)
 # ----------------------------- 工具函数 -----------------------------
 
 def _load_sample():
-    ss.orders = load_orders(DATA_DIR / "sample_orders.xlsx")
-    ss.machines = load_machines(DATA_DIR / "sample_machines.xlsx")
-    ss.changeover = load_changeover(DATA_DIR / "sample_changeover.xlsx")
-    ss.data_source_label = "示例数据（30 单 / 6 机 / 10 模具）"
+    data = build_sample_data()
+    ss.orders = data["orders"]
+    ss.machines = data["machines"]
+    ss.changeover = data["changeover"]
+    ss.data_source_label = "示例数据（30 单 / 6 机 / 10 模具，按今日生成）"
     ss.schedule = None
     ss.metrics = None
 
